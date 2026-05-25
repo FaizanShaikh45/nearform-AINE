@@ -1,0 +1,47 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output (rebuilt in container)
+.next
+
+# Test artifacts (not needed in images)
+test-results
+playwright-report
+coverage
+
+# Database files (use volume instead)
+*.db
+*.db-journal
+
+# Environment files (injected via compose)
+.env
+.env.*
+!.env.example
+
+# Documentation
+docs/
+
+# BMAD artifacts
+_bmad/
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript build info
+*.tsbuildinfo

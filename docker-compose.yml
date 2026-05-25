@@ -1,0 +1,39 @@
+# Docker Compose for Todo App
+# See story-3-1-docker-compose.md for requirements
+
+services:
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:/data/todo.db
+      - NODE_ENV=production
+      - APP_URL=http://localhost:3000
+      - HOSTNAME=0.0.0.0
+    volumes:
+      - todo-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # Test profile: runs tests against ephemeral database
+  test:
+    build:
+      context: ./web
+      dockerfile: Dockerfile.test
+    environment:
+      - DATABASE_URL=file:/tmp/test.db
+      - NODE_ENV=test
+      - APP_URL=http://localhost:3000
+    profiles:
+      - test
+
+volumes:
+  todo-data:

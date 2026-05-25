@@ -1,0 +1,13 @@
+# pnpm store (should use global store, not workspace-local)
+.pnpm-store/
+
+# OS files
+.DS_Store
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Cursor project files (auto-generated)
+.cursor/projects/
